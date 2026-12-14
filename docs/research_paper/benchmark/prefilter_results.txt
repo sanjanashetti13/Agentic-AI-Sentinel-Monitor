@@ -1,0 +1,40 @@
+NOISE    view counts              naive=1 raw=1 sentinel=0
+NOISE    subscriber count         naive=1 raw=1 sentinel=0
+NOISE    relative time            naive=1 raw=0 sentinel=0
+NOISE    upvote counts            naive=1 raw=1 sentinel=0
+NOISE    whitespace/layout        naive=0 raw=0 sentinel=0
+NOISE    updated-ago stamp        naive=1 raw=0 sentinel=0
+NOISE    review count             naive=1 raw=1 sentinel=0
+NOISE    bought-this tally        naive=1 raw=1 sentinel=0
+NOISE    reply/view counts        naive=1 raw=1 sentinel=0
+NOISE    relative time            naive=1 raw=0 sentinel=0
+NOISE    updated-ago stamp        naive=1 raw=0 sentinel=0
+NOISE    counts + time combined   naive=1 raw=0 sentinel=0
+NOISE    ISO timestamp            naive=1 raw=0 sentinel=0
+NOISE    session id               naive=1 raw=0 sentinel=0
+NOISE    live clock               naive=1 raw=0 sentinel=0
+MATERIAL outage reported          naive=1 raw=1 sentinel=1
+MATERIAL new video                naive=1 raw=1 sentinel=1
+MATERIAL video removed            naive=1 raw=1 sentinel=1
+MATERIAL new paper                naive=1 raw=1 sentinel=1
+MATERIAL date rollover            naive=1 raw=1 sentinel=1
+MATERIAL exam rescheduled         naive=1 raw=1 sentinel=1
+MATERIAL new notice               naive=1 raw=1 sentinel=1
+MATERIAL price change             naive=1 raw=1 sentinel=1
+MATERIAL stock status             naive=1 raw=1 sentinel=1
+MATERIAL version change           naive=1 raw=1 sentinel=1
+MATERIAL release date moved       naive=1 raw=1 sentinel=1
+MATERIAL deadline extended        naive=1 raw=1 sentinel=1
+MATERIAL position count           naive=1 raw=1 sentinel=0
+{
+ "pairs": 28,
+ "noise_pairs": 15,
+ "material_pairs": 13,
+ "naive_noise_passed_to_llm": 14,
+ "naive_material_detected": 13,
+ "raw_noise_passed_to_llm": 6,
+ "sentinel_noise_passed_to_llm": 0,
+ "raw_material_detected": 13,
+ "sentinel_material_detected": 12,
+ "ms_per_pair": 0.268
+}

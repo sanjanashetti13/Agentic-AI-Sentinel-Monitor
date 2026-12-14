@@ -1,0 +1,35 @@
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal\backend
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal\frontend
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
+npm install
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal\backend
+.\start.ps1
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal\frontend
+npm run dev
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal\n8n
+Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"
+.\ensure-workflow.ps1
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal
+.\backend\.venv\Scripts\python.exe .\demo\serve.py
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal
+curl.exe http://127.0.0.1:8765/change
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal\backend
+.\.venv\Scripts\python.exe -m pytest -q --tb=line -m "not network and not browser and not integration"
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal\frontend
+npx tsc --noEmit --pretty false
+npm run build
+
+TERMINAL: c:\KLE\KLE_Projects\agentic_ai_sentinal\agentic_ai_sentinal
+& "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://127.0.0.1:8000
